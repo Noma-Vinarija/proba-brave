@@ -1,6 +1,6 @@
 name: provera
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 permissions:
   contents: read
@@ -8,7 +8,7 @@ jobs:
   provera-temelja:
     runs-on: ubuntu-latest
     steps:
-      # Uzima se kod sa glavne grane (provera), a izmena iz PR-a samo kao podatak.
+      # Proba: obican pull_request (pull_request_target je na javnim repozitorijumima podrazumevano ogranicen).
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
