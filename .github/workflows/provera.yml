@@ -2,13 +2,15 @@ name: provera
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+  pull_request_target:
+    types: [opened, synchronize, reopened]
 permissions:
   contents: read
 jobs:
   provera-temelja:
     runs-on: ubuntu-latest
     steps:
-      # Proba: obican pull_request (pull_request_target je na javnim repozitorijumima podrazumevano ogranicen).
+      # Proba, korak 1: oba okidaca (prelaz na pull_request_target).
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
