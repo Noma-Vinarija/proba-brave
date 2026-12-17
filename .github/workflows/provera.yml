@@ -1,7 +1,5 @@
 name: provera
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
   pull_request_target:
     types: [opened, synchronize, reopened]
 permissions:
@@ -10,7 +8,7 @@ jobs:
   provera-temelja:
     runs-on: ubuntu-latest
     steps:
-      # Proba, korak 1: oba okidaca (prelaz na pull_request_target).
+      # Proba, korak 2: samo pull_request_target (provera se cita iz glavne grane).
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
